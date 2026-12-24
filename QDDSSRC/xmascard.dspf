@@ -1,0 +1,246 @@
+     A* --------------------------------------------------------------------
+     A* XMASCARD - 5250 Christmas card (27x132, German)
+     A*
+     A* Colors: green, red and white only. Only red can blink on a 5250.
+     A*
+     A* Record formats:
+     A*   CARD   27x132 card
+     A*     NAME   20 B  who the card is for
+     A*     MSG   100 O  greeting, set by program XMASCARD
+     A*
+     A* Indicators (INDARA):
+     A*   03  F3   Exit
+     A*   12  F12  Cancel
+     A*
+     A* Compile: QCLSRC/xmasbuild.clle
+     A* --------------------------------------------------------------------
+     A                                      DSPSIZ(27 132 *DS4)
+     A                                      INDARA
+     A                                      PRINT
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A          R CARD
+     A                                  1  8'*'
+     A                                      COLOR(WHT)
+     A                                  1 44'*'
+     A                                      COLOR(WHT)
+     A                                  1 62'*'
+     A                                      COLOR(WHT)
+     A                                  1 97'.'
+     A                                      COLOR(WHT)
+     A                                  1124'.'
+     A                                      COLOR(WHT)
+     A                                  2 27'*'
+     A                                      COLOR(WHT)
+     A                                  3 14'.'
+     A                                      COLOR(WHT)
+     A                                  3 25'* * *'
+     A                                      COLOR(WHT)
+     A                                  3 42'*'
+     A                                      COLOR(WHT)
+     A                                  3 73'#####  ####    ###   #   #  #####'
+     A                                      COLOR(RED)
+     A                                  4 27'*'
+     A                                  4 59'*'
+     A                                      COLOR(WHT)
+     A                                  4 73'#      #   #  #   #  #   #  #'
+     A                                      COLOR(RED)
+     A                                  4117'.'
+     A                                      COLOR(WHT)
+     A                                  5  6'.'
+     A                                      COLOR(WHT)
+     A                                  5 25'*'
+     A                                  5 27'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                  5 29'*'
+     A                                  5 73'####   ####   #   #  #####  ####'
+     A                                      COLOR(RED)
+     A                                  6 23'* * *'
+     A                                  6 29'o'
+     A                                      COLOR(RED)
+     A                                  6 31'*'
+     A                                  6 45'*'
+     A                                      COLOR(WHT)
+     A                                  6 66'*'
+     A                                      COLOR(WHT)
+     A                                  6 73'#      #  #   #   #  #   #  #'
+     A                                      COLOR(RED)
+     A                                  6125'.'
+     A                                      COLOR(WHT)
+     A                                  7 12'.'
+     A                                      COLOR(WHT)
+     A                                  7 21'*'
+     A                                  7 23'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                  7 25'* * *'
+     A                                  7 31'o'
+     A                                      COLOR(RED)
+     A                                  7 33'*'
+     A                                  7 73'#      #   #   ###   #   #  #####'
+     A                                      COLOR(RED)
+     A                                  8 23'* * * * *'
+     A                                  8 41'.'
+     A                                      COLOR(WHT)
+     A                                  8 54'.'
+     A                                      COLOR(WHT)
+     A                                  8 90'.'
+     A                                      COLOR(WHT)
+     A                                  8113'.'
+     A                                      COLOR(WHT)
+     A                                  9 21'* *'
+     A                                  9 25'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                  9 27'* * * *'
+     A                                  9 53'#   #  #####  ###  #   #  #   #   -
+     A                                      ###    ####  #   #  #####  #####  #-
+     A                                         #'
+     A                                      COLOR(WHT)
+     A                                 10  4'.'
+     A                                      COLOR(WHT)
+     A                                 10 19'* * * * *'
+     A                                 10 29'o'
+     A                                      COLOR(RED)
+     A                                 10 31'* * *'
+     A                                 10 53'#   #  #       #   #   #  ##  #  #-
+     A                                         #  #      #   #    #    #      #-
+     A                                      #  #'
+     A                                      COLOR(WHT)
+     A                                 11 17'*'
+     A                                 11 19'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 11 21'* * * * *'
+     A                                 11 31'o'
+     A                                      COLOR(RED)
+     A                                 11 33'* * *'
+     A                                 11 46'*'
+     A                                      COLOR(WHT)
+     A                                 11 53'# # #  ####    #   #####  # # #  #-
+     A                                      ####  #      #####    #    ####   #-
+     A                                       # #'
+     A                                      COLOR(WHT)
+     A                                 12  9'*'
+     A                                      COLOR(WHT)
+     A                                 12 21'* * * *'
+     A                                 12 29'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 12 31'* *'
+     A                                 12 53'## ##  #       #   #   #  #  ##  #-
+     A                                         #  #      #   #    #    #      #-
+     A                                        ##'
+     A                                      COLOR(WHT)
+     A                                 13 19'* * * * * * * * *'
+     A                                 13 43'.'
+     A                                      COLOR(WHT)
+     A                                 13 53'#   #  #####  ###  #   #  #   #  #-
+     A                                         #   ####  #   #    #    #####  #-
+     A                                         #'
+     A                                      COLOR(WHT)
+     A                                 14  3'.'
+     A                                      COLOR(WHT)
+     A                                 14 17'* *'
+     A                                 14 21'o'
+     A                                      COLOR(RED)
+     A                                 14 23'* * *'
+     A                                 14 29'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 14 31'* * * *'
+     A                                 14 60'.'
+     A                                      COLOR(WHT)
+     A                                 14121'*'
+     A                                      COLOR(WHT)
+     A                                 15 15'* * * * * * * * *'
+     A                                 15 33'o'
+     A                                      COLOR(RED)
+     A                                 15 35'* * *'
+     A                                 15 48'*'
+     A                                      COLOR(WHT)
+     A                                 15 72'und einen guten Rutsch ins Jahr 20-
+     A                                      27!'
+     A                                      COLOR(RED)
+     A                                 16  7'.'
+     A                                      COLOR(WHT)
+     A                                 16 17'* * * *'
+     A                                 16 25'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 16 27'* * * * * *'
+     A                                 16 55'.'
+     A                                      COLOR(WHT)
+     A                                 16118'.'
+     A                                      COLOR(WHT)
+     A                                 17 15'*'
+     A                                 17 17'o'
+     A                                      COLOR(RED)
+     A                                 17 19'* * * * * *'
+     A                                 17 31'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 17 33'* * * *'
+     A                                 17 60'Möge das neue Jahr ohne MSGW begin-
+     A                                      nen, jeder Job normal enden'
+     A                                 18  3'*'
+     A                                      COLOR(WHT)
+     A                                 18 13'* * * * *'
+     A                                 18 23'o'
+     A                                      COLOR(RED)
+     A                                 18 25'* * * * * *'
+     A                                 18 37'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 18 39'* *'
+     A                                 18 48'*'
+     A                                      COLOR(WHT)
+     A                                 18 66'und QSYSOPR nur gute Nachrichten f-
+     A                                      ür dich haben.'
+     A                                 19 11'* *'
+     A                                 19 15'o'
+     A                                      COLOR(RED)
+     A                                 19 17'* * * * * *'
+     A                                 19 29'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 19 31'* * * * * * *'
+     A                                 19 60'.'
+     A                                      COLOR(WHT)
+     A                                 19122'*'
+     A                                      COLOR(WHT)
+     A                                 20  5'.'
+     A                                      COLOR(WHT)
+     A                                 20 12'.-+-.'
+     A                                      COLOR(RED)
+     A                                 20 25'#####'
+     A                                      COLOR(WHT)
+     A                                 20 36'.--+--.'
+     A                                      COLOR(RED)
+     A                                 20 49'*'
+     A                                      COLOR(WHT)
+     A                                 20 79'Herzliche Grüße, Daniel'
+     A                                      COLOR(WHT)
+     A                                 21 12'I_I_I'
+     A                                      COLOR(RED)
+     A                                 21 25'#####'
+     A                                      COLOR(WHT)
+     A                                 21 36'I__I__I'
+     A                                      COLOR(RED)
+     A                                 21 57'*'
+     A                                      COLOR(WHT)
+     A                                 21115'.'
+     A                                      COLOR(WHT)
+     A                                 22  2'__________________________________-
+     A                                      ___________________________________-
+     A                                      ___________________________________-
+     A                                      __________________________'
+     A                                      COLOR(WHT)
+     A                                 24  2'Für wen ist die Karte?'
+     A            NAME          20A  B 24 27CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                      COLOR(WHT)
+     A            MSG          100A  O 25  2COLOR(RED)
+     A                                 26  2'Eingabe=Karte ausstellen   F3=Verl-
+     A                                      assen   F12=Abbrechen'

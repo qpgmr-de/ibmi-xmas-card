@@ -1,0 +1,36 @@
+/*-------------------------------------------------------------------*/
+/* XMASBUILD - Build the 5250 Christmas card                         */
+/*                                                                   */
+/* Creates XMASCARD *FILE and XMASCARD *PGM in library &LIB.         */
+/* Source paths are relative: run it from the project directory.     */
+/* CRTDSPF cannot compile stream files, so the DDS source is copied  */
+/* into a source file in QTEMP first.                                */
+/*                                                                   */
+/* @version 1.0                                                      */
+/* @date    2026-12-24                                               */
+/*-------------------------------------------------------------------*/
+             PGM        PARM(&LIB)
+
+             DCL        VAR(&LIB) TYPE(*CHAR) LEN(10)
+
+             CRTSRCPF   FILE(QTEMP/QDDSSRC) RCDLEN(112)
+             MONMSG     MSGID(CPF7302)
+             CPYFRMSTMF FROMSTMF('QDDSSRC/xmascard.dspf') +
+                          TOMBR('/QSYS.LIB/QTEMP.LIB/QDDSSRC.FILE/+
+                          XMASCARD.MBR') MBROPT(*REPLACE)
+             CRTDSPF    FILE(&LIB/XMASCARD) SRCFILE(QTEMP/QDDSSRC) +
+                          SRCMBR(XMASCARD) +
+                          TEXT('5250 Christmas card') REPLACE(*YES)
+
+/* The RPG compiler finds the display file through the library list */
+             ADDLIBLE   LIB(&LIB)
+             MONMSG     MSGID(CPF2103)
+             CRTBNDRPG  PGM(&LIB/XMASCARD) +
+                          SRCSTMF('QRPGLESRC/xmascard.rpgle') +
+                          TEXT('5250 Christmas card') +
+                          DBGVIEW(*SOURCE) TGTCCSID(*JOB) +
+                          REPLACE(*YES)
+
+             SNDPGMMSG  MSG('XMASCARD built in' *BCAT &LIB)
+
+             ENDPGM
