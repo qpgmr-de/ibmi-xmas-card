@@ -1,0 +1,201 @@
+     A* --------------------------------------------------------------------
+     A* XMASCHAMP - 5250 holiday card for IBM Champions (27x132, English)
+     A*
+     A* Only red can blink on a 5250.
+     A*
+     A* Record formats:
+     A*   CARD   27x132 card
+     A*     NAME   20 B  name of the Champion
+     A*     MSG   110 O  greeting, set by program XMASCHAMP
+     A*
+     A* Indicators (INDARA):
+     A*   03  F3   Exit
+     A*   12  F12  Cancel
+     A*
+     A* Compile: QCLSRC/xmasbuild.clle
+     A* --------------------------------------------------------------------
+     A                                      DSPSIZ(27 132 *DS4)
+     A                                      INDARA
+     A                                      PRINT
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A          R CARD
+     A                                  1  8'*'
+     A                                      COLOR(WHT)
+     A                                  2 24'*'
+     A                                      COLOR(WHT)
+     A                                  2 67'==========   ============    =====-
+     A                                      =      ======'
+     A                                      COLOR(BLU)
+     A                                  2127'*'
+     A                                      COLOR(WHT)
+     A                                  3 22'* * *'
+     A                                      COLOR(WHT)
+     A                                  3 44'*'
+     A                                      COLOR(WHT)
+     A                                  3 67'==========   =============   =====-
+     A                                      ==    ======='
+     A                                      COLOR(BLU)
+     A                                  4 10'.'
+     A                                      COLOR(WHT)
+     A                                  4 24'*'
+     A                                  4 70'====         ===   ===       =====-
+     A                                        ====='
+     A                                      COLOR(BLU)
+     A                                  5 22'*'
+     A                                  5 24'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                  5 26'*'
+     A                                  5 58'*'
+     A                                      COLOR(WHT)
+     A                                  5 70'====         ========        =====-
+     A                                      ======='
+     A                                      COLOR(BLU)
+     A                                  6 20'* * *'
+     A                                  6 26'o'
+     A                                      COLOR(RED)
+     A                                  6 28'*'
+     A                                  6 70'====         ========        === =-
+     A                                      === ==='
+     A                                      COLOR(BLU)
+     A                                  6122'.'
+     A                                      COLOR(WHT)
+     A                                  7 18'*'
+     A                                  7 20'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                  7 22'* * *'
+     A                                  7 28'o'
+     A                                      COLOR(RED)
+     A                                  7 30'*'
+     A                                  7 70'====         ===   ===       ===  -
+     A                                      ==  ==='
+     A                                      COLOR(BLU)
+     A                                  8 20'* * * * *'
+     A                                  8 67'==========   =============   =====-
+     A                                      =  ==  ======'
+     A                                      COLOR(BLU)
+     A                                  8118'.'
+     A                                      COLOR(WHT)
+     A                                  9  6'*'
+     A                                      COLOR(WHT)
+     A                                  9 18'* *'
+     A                                  9 22'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                  9 24'* * * *'
+     A                                  9 52'*'
+     A                                      COLOR(WHT)
+     A                                  9 67'==========   ============    =====-
+     A                                      =      ======'
+     A                                      COLOR(BLU)
+     A                                 10 16'* * * * *'
+     A                                 10 26'o'
+     A                                      COLOR(RED)
+     A                                 10 28'* * *'
+     A                                 11 14'*'
+     A                                 11 16'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 11 18'* * * * *'
+     A                                 11 28'o'
+     A                                      COLOR(RED)
+     A                                 11 30'* * *'
+     A                                 11 58'####  #   #   ###   #   #  ####   -
+     A                                      ###   ###   #   #   ####'
+     A                                      COLOR(WHT)
+     A                                 12 18'* * * *'
+     A                                 12 26'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 12 28'* *'
+     A                                 12 57'#      #   #  #   #  ## ##  #   # -
+     A                                        #   #   #  ##  #  #'
+     A                                      COLOR(WHT)
+     A                                 13 16'* * * * * * * * *'
+     A                                 13 46'*'
+     A                                      COLOR(WHT)
+     A                                 13 57'#      #####  #####  # # #  ####  -
+     A                                        #   #   #  # # #   ###'
+     A                                      COLOR(WHT)
+     A                                 14 14'* *'
+     A                                 14 18'o'
+     A                                      COLOR(RED)
+     A                                 14 20'* * *'
+     A                                 14 26'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 14 28'* * * *'
+     A                                 14 57'#      #   #  #   #  #   #  #     -
+     A                                        #   #   #  #  ##      #'
+     A                                      COLOR(WHT)
+     A                                 15 12'* * * * * * * * *'
+     A                                 15 30'o'
+     A                                      COLOR(RED)
+     A                                 15 32'* * *'
+     A                                 15 58'####  #   #  #   #  #   #  #      -
+     A                                      ###   ###   #   #  ####'
+     A                                      COLOR(WHT)
+     A                                 16  5'*'
+     A                                      COLOR(WHT)
+     A                                 16 14'* * * *'
+     A                                 16 22'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 16 24'* * * * * *'
+     A                                 17 12'*'
+     A                                 17 14'o'
+     A                                      COLOR(RED)
+     A                                 17 16'* * * * * *'
+     A                                 17 28'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 17 30'* * * *'
+     A                                 17 72'Happy Holidays and a great year 20-
+     A                                      27!'
+     A                                      COLOR(RED)
+     A                                 17126'*'
+     A                                      COLOR(WHT)
+     A                                 18 10'* * * * *'
+     A                                 18 20'o'
+     A                                      COLOR(RED)
+     A                                 18 22'* * * * * *'
+     A                                 18 34'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 18 36'* *'
+     A                                 18 48'.'
+     A                                      COLOR(WHT)
+     A                                 18 70'To all IBM Champions, to Libby Ing-
+     A                                      rassia'
+     A                                 19  8'* *'
+     A                                 19 12'o'
+     A                                      COLOR(RED)
+     A                                 19 14'* * * * * *'
+     A                                 19 26'o'
+     A                                      COLOR(RED)
+     A                                      DSPATR(BL)
+     A                                 19 28'* * * * * * *'
+     A                                 19 60'and to the IBM Champions Team: tha-
+     A                                      nk you for this community.'
+     A                                 20 22'#####'
+     A                                      COLOR(WHT)
+     A                                 20 47'*'
+     A                                      COLOR(WHT)
+     A                                 21 22'#####'
+     A                                      COLOR(WHT)
+     A                                 21 81'Best wishes, Daniel'
+     A                                      COLOR(WHT)
+     A                                 22  2'__________________________________-
+     A                                      ___________________________________-
+     A                                      ___________________________________-
+     A                                      __________________________'
+     A                                      COLOR(WHT)
+     A                                 24  2'Your name, Champion:'
+     A            NAME          20A  B 24 25CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                      COLOR(WHT)
+     A            MSG          110A  O 25  2COLOR(RED)
+     A                                 26  2'Enter=Open your card   F3=Exit   F-
+     A                                      12=Cancel'

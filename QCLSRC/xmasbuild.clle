@@ -1,13 +1,16 @@
 /*-------------------------------------------------------------------*/
-/* XMASBUILD - Build the 5250 Christmas card                         */
+/* XMASBUILD - Build the 5250 holiday cards                          */
 /*                                                                   */
-/* Creates XMASCARD *FILE and XMASCARD *PGM in library &LIB.         */
+/* Creates in library &LIB:                                          */
+/*   XMASCARD   *FILE, *PGM  German Christmas card                   */
+/*   XMASCHAMP  *FILE, *PGM  holiday card for IBM Champions          */
+/*                                                                   */
 /* Source paths are relative: run it from the project directory.     */
 /* CRTDSPF cannot compile stream files, so the DDS source is copied  */
 /* into a source file in QTEMP first.                                */
 /*                                                                   */
-/* @version 1.0                                                      */
-/* @date    2026-12-24                                               */
+/* @version 1.1                                                      */
+/* @date    2026-12-25                                               */
 /*-------------------------------------------------------------------*/
              PGM        PARM(&LIB)
 
@@ -22,7 +25,15 @@
                           SRCMBR(XMASCARD) +
                           TEXT('5250 Christmas card') REPLACE(*YES)
 
-/* The RPG compiler finds the display file through the library list */
+             CPYFRMSTMF FROMSTMF('QDDSSRC/xmaschamp.dspf') +
+                          TOMBR('/QSYS.LIB/QTEMP.LIB/QDDSSRC.FILE/+
+                          XMASCHAMP.MBR') MBROPT(*REPLACE)
+             CRTDSPF    FILE(&LIB/XMASCHAMP) SRCFILE(QTEMP/QDDSSRC) +
+                          SRCMBR(XMASCHAMP) +
+                          TEXT('Holiday card for IBM Champions') +
+                          REPLACE(*YES)
+
+/* The RPG compiler finds the display files through the library list */
              ADDLIBLE   LIB(&LIB)
              MONMSG     MSGID(CPF2103)
              CRTBNDRPG  PGM(&LIB/XMASCARD) +
@@ -31,6 +42,12 @@
                           DBGVIEW(*SOURCE) TGTCCSID(*JOB) +
                           REPLACE(*YES)
 
-             SNDPGMMSG  MSG('XMASCARD built in' *BCAT &LIB)
+             CRTBNDRPG  PGM(&LIB/XMASCHAMP) +
+                          SRCSTMF('QRPGLESRC/xmaschamp.rpgle') +
+                          TEXT('Holiday card for IBM Champions') +
+                          DBGVIEW(*SOURCE) TGTCCSID(*JOB) +
+                          REPLACE(*YES)
+
+             SNDPGMMSG  MSG('XMASCARD and XMASCHAMP built in' *BCAT &LIB)
 
              ENDPGM
